@@ -17,6 +17,8 @@
     "recharts": "latest"
   },
   "devDependencies": {
-    "vite": "latest"
+    "vite": "latest",
+    "tailwindcss": "latest",
+    "@tailwindcss/vite": "latest"
   }
 }
