@@ -150,7 +150,7 @@ export default function ExperimentDetailPage() {
       ))}
 
       {metricRows.length > 1 && (
-        <Card className="min-h-[360px]">
+        <Card className="min-h-[360px] mb-4">
           <div className={sectionHeadingClass}><div><h2>Model comparison</h2><p>Correctness metrics by model</p></div></div>
           <div className="h-[280px]">
             <ResponsiveContainer width="100%" height="100%">
