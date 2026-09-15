@@ -4,6 +4,7 @@ import { Activity, CheckCircle2, Copy, Gauge, Play, RefreshCw, ShieldCheck, Time
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api } from '../api/client';
 import MetricCard from '../components/MetricCard';
+import ExperimentViewToggle from '../components/ExperimentViewToggle';
 import { Badge, Card, ErrorState, Loading, Modal, PageHeader, StatusBadge } from '../components/Ui';
 import { latency, number, pct, titleCase } from '../utils/format';
 import {
@@ -28,7 +29,7 @@ function normalizeMetric(key, metric, models) {
     ...metric,
     model_id: modelId,
     model_name: metric.model_name || model?.display_name || model?.name || `Model ${modelId}`,
-    tests_total: metric.tests_total ?? null,
+    tests_total: metric.tests_total ?? metric.total_tests ?? null,
     tests_passed: metric.tests_passed ?? null,
     tests_failed: metric.tests_failed ?? null,
     regression_tests_passed: metric.regression_tests_passed ?? (
@@ -108,6 +109,7 @@ export default function ExperimentDetailPage() {
         description={`${detail.models.length} model${detail.models.length === 1 ? '' : 's'} · ${detail.tasks.length} task${detail.tasks.length === 1 ? '' : 's'} · ${detail.attempts_per_task} attempt${detail.attempts_per_task === 1 ? '' : 's'} per task`}
         actions={
           <>
+            <ExperimentViewToggle experimentId={detail.id} active="details" />
             <button className={buttonClass('secondary')} onClick={() => setCloneOpen(true)}><Copy size={17} /> Clone</button>
             {failedRuns > 0 && (
               <button className={buttonClass('secondary')} disabled={!!busy} onClick={() => action('retry')}>
@@ -148,7 +150,7 @@ export default function ExperimentDetailPage() {
       ))}
 
       {metricRows.length > 1 && (
-        <Card className="min-h-[360px] mb-4">
+        <Card className="min-h-[360px]">
           <div className={sectionHeadingClass}><div><h2>Model comparison</h2><p>Correctness metrics by model</p></div></div>
           <div className="h-[280px]">
             <ResponsiveContainer width="100%" height="100%">
